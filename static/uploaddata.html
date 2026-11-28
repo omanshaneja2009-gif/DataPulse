@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataPulse - Upload Data</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="uploaddata.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark">◈</span>
+        <span class="brand-name">DataPulse</span>
+    </div>
+    <div class="top-actions">
+        <a href="/" class="btn-ghost" style="text-decoration:none">← Dashboard</a>
+    </div>
+</header>
+
+<main class="upload-main">
+    <h1>Upload Data Files</h1>
+    <p class="upload-sub">Select one or multiple CSV files. Bronze → Silver → Gold runs automatically.</p>
+
+    <div class="drop-box" id="dropBox">
+        <p class="drop-icon">📁</p>
+        <p>Drag &amp; drop CSV files here</p>
+        <p class="drop-or">or</p>
+        <input type="file" id="csvFileInput" multiple accept=".csv" style="display:none">
+        <button class="btn-solid" id="chooseBtn">Choose Files</button>
+        <p id="picked"></p>
+    </div>
+
+    <button class="btn-upload big" id="uploadBtn">Upload &amp; Process</button>
+
+    <div id="report"></div>
+</main>
+
+<script src="uploaddata.js"></script>
+</body>
+</html>

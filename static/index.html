@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataPulse - From Messy CSV to Trusted Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-mark">◈</span>
+        <span class="brand-name">DataPulse</span>
+    </div>
+    <nav class="pills">
+        <a href="#sec-overview" class="pill active">Overview</a>
+        <a href="#sec-category" class="pill">Category</a>
+        <a href="#sec-location" class="pill">Location</a>
+        <a href="#sec-trend" class="pill">Trend</a>
+        <a href="#sec-products" class="pill">Products</a>
+        <a href="#sec-quality" class="pill">Quality</a>
+    </nav>
+    <div class="top-actions">
+        <a href="uploaddata.html" class="btn-upload">＋ Upload Data</a>
+        <span id="auth-area">
+            <button class="btn-ghost" id="login_btn">Login</button>
+            <button class="btn-solid" id="signup_btn">Sign up</button>
+        </span>
+        <span id="user-chip" style="display:none">
+            <span class="chip-avatar" id="user-avatar">U</span>
+            <span id="user-name">User</span>
+            <button class="btn-ghost" id="logout_btn">Logout</button>
+        </span>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="sec-overview">
+        <div>
+            <p class="eyebrow">END-TO-END DATA PROJECT</p>
+            <h1>From Messy CSV to<br>Trusted Dashboard</h1>
+            <p class="hero-sub">Upload raw CSV files. DataPulse cleans them through
+            Bronze → Silver → Gold and shows live graphs here.</p>
+            <div class="hero-badges">
+                <span class="badge" id="badge-files">0 files</span>
+                <span class="badge" id="badge-source">No data yet</span>
+            </div>
+        </div>
+        <div class="trust-ring">
+            <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="52" class="ring-bg"/>
+                <circle cx="60" cy="60" r="52" class="ring-fg" id="trust-arc"/>
+                <text x="60" y="58" class="ring-num" id="trust-num">0%</text>
+                <text x="60" y="76" class="ring-label">TRUST</text>
+            </svg>
+        </div>
+    </section>
+
+    <section class="kpis">
+        <div class="kpi">
+            <p class="kpi-label">Total Revenue</p>
+            <p class="kpi-num" id="kpi-revenue">₹0</p>
+            <p class="kpi-sub">from clean records</p>
+        </div>
+        <div class="kpi">
+            <p class="kpi-label">Clean Records</p>
+            <p class="kpi-num" id="kpi-records">0</p>
+            <p class="kpi-sub">silver layer</p>
+        </div>
+        <div class="kpi">
+            <p class="kpi-label">Files Processed</p>
+            <p class="kpi-num" id="kpi-files">0</p>
+            <p class="kpi-sub">raw uploads</p>
+        </div>
+        <div class="kpi">
+            <p class="kpi-label">Trust Score</p>
+            <p class="kpi-num" id="kpi-trust">0%</p>
+            <p class="kpi-sub">clean ÷ bronze</p>
+        </div>
+    </section>
+
+    <section class="journey">
+        <h2>Pipeline Journey</h2>
+        <div class="steps">
+            <div class="step">
+                <span class="step-dot raw"></span>
+                <p class="step-name">Raw</p>
+                <p class="step-num" id="step-raw">0</p>
+            </div>
+            <span class="step-arrow">→</span>
+            <div class="step">
+                <span class="step-dot bronze"></span>
+                <p class="step-name">Bronze</p>
+                <p class="step-num" id="step-bronze">0</p>
+            </div>
+            <span class="step-arrow">→</span>
+            <div class="step">
+                <span class="step-dot silver"></span>
+                <p class="step-name">Silver</p>
+                <p class="step-num" id="step-silver">0</p>
+            </div>
+            <span class="step-arrow">→</span>
+            <div class="step">
+                <span class="step-dot gold"></span>
+                <p class="step-name">Gold</p>
+                <p class="step-num" id="step-gold">0</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel" id="sec-category">
+        <div class="panel-head">
+            <h2>Revenue by Category</h2>
+            <p>Which shelves earn the most</p>
+        </div>
+        <div class="chart-box"><canvas id="ch-category"></canvas></div>
+    </section>
+
+    <div class="grid-2">
+        <section class="panel" id="sec-location">
+            <div class="panel-head">
+                <h2>Revenue by Location</h2>
+                <p>Where the money comes from</p>
+            </div>
+            <div class="chart-box"><canvas id="ch-location"></canvas></div>
+        </section>
+        <section class="panel" id="sec-trend">
+            <div class="panel-head">
+                <h2>Monthly Trend</h2>
+                <p>Revenue over time</p>
+            </div>
+            <div class="chart-box"><canvas id="ch-trend"></canvas></div>
+        </section>
+    </div>
+
+    <section class="panel" id="sec-products">
+        <div class="panel-head">
+            <h2>Top Products</h2>
+            <p>Best sellers by revenue</p>
+        </div>
+        <div class="chart-box tall"><canvas id="ch-products"></canvas></div>
+    </section>
+
+    <section class="panel" id="sec-quality">
+        <div class="panel-head file-panel-head">
+            <div>
+                <h2>File Quality Report</h2>
+                <p>Every upload, every check · Manage your uploaded CSV files</p>
+            </div>
+            <button class="btn-danger-outline" id="clear-files-btn" type="button">Clear All Uploads</button>
+        </div>
+        <div id="file-mode-notice" class="file-mode-notice" style="display:none"></div>
+        <div class="table-scroll">
+            <table class="qtable">
+                <thead>
+                    <tr><th>File</th><th>Mode</th><th>Total</th><th>Clean</th><th>Rejected</th><th>Trust</th><th>Action</th></tr>
+                </thead>
+                <tbody id="quality-rows">
+                    <tr><td colspan="7" class="empty">No files uploaded yet.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel" id="sec-insights" style="display:none">
+        <div class="panel-head">
+            <h2>File Insights</h2>
+            <p>Auto-generated summaries for non-retail CSV files</p>
+        </div>
+        <div id="insights-rows"></div>
+    </section>
+</main>
+
+<footer>
+    <p>DataPulse · Bronze → Silver → Gold · Built for the messy-CSV challenge</p>
+</footer>
+
+<div class="modal" id="login-modal">
+    <div class="modal-box">
+        <h2>Login</h2>
+        <input type="text" id="login-id" placeholder="Enter ID">
+        <input type="password" id="login-pass" placeholder="Enter Password">
+        <button id="login-go">Login</button>
+        <p class="form-error" id="login-error"></p>
+        <p class="form-switch">No account? <a id="to-signup">Sign up</a></p>
+    </div>
+</div>
+
+<div class="modal" id="signup-modal">
+    <div class="modal-box">
+        <h2>Signup</h2>
+        <input type="text" id="signup-id" placeholder="Enter ID">
+        <input type="password" id="signup-pass" placeholder="Enter Password">
+        <button id="signup-go">Signup</button>
+        <p class="form-error" id="signup-error"></p>
+        <p class="form-switch">Have an account? <a id="to-login">Login</a></p>
+    </div>
+</div>
+
+<script src="vendor/chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+Transaction ID,Customer ID,Category,Item,Price Per Unit,Quantity,Total Spent,Payment Method,Location,Transaction Date,Discount Applied
+TXN1001,CUST01,Electronics,Wireless Mouse,599,2,1198,UPI,Delhi,2026-11-01,False
+TXN1002,CUST02,Fashion,Cotton T-Shirt,399,3,1197,Card,Mumbai,2026-11-02,False
+TXN1003,CUST03,Electronics,Keyboard,1299,1,1299,UPI,Bengaluru,2026-11-03,False
+TXN1004,CUST04,Home,Desk Lamp,799,2,1598,Cash,Pune,2026-11-04,False
+TXN1005,CUST05,Fashion,Jeans,1499,1,1499,Card,Delhi,2026-11-05,False
+TXN1006,CUST06,Home,Water Bottle,249,4,996,UPI,Jaipur,2026-11-06,False
+TXN1007,CUST07,Electronics,USB Hub,899,2,1798,Card,Kolkata,2026-11-07,False
+TXN1008,CUST08,Fashion,Sneakers,2199,1,2199,UPI,Hyderabad,2026-11-08,False
+TXN1009,CUST09,Home,Storage Box,349,3,1047,Cash,Ahmedabad,2026-11-09,False
+TXN1010,CUST10,Electronics,Headphones,1799,1,1799,Card,Chandigarh,2026-11-10,False
+TXN1011,CUST11,Fashion,Hoodie,999,2,1998,UPI,Delhi,2026-11-11,False
+TXN1012,CUST12,Home,Study Chair,3499,1,3499,Card,Chennai,2026-11-12,False
+TXN1013,CUST13,Electronics,Webcam,1599,1,1599,UPI,Lucknow,2026-11-13,False
+TXN1014,CUST14,Fashion,Backpack,899,2,1798,Cash,Mumbai,2026-11-14,False
+TXN1015,CUST15,Home,Wall Clock,649,1,649,Card,Bengaluru,2026-11-15,False

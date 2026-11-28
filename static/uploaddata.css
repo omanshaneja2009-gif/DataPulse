@@ -1,0 +1,97 @@
+.upload-main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.upload-main h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.upload-sub {
+    color: #5b6478;
+    margin-bottom: 24px;
+}
+
+.drop-box {
+    background: #ffffff;
+    border: 2px dashed #b6bdd0;
+    border-radius: 16px;
+    padding: 40px 20px;
+    margin-bottom: 20px;
+    cursor: pointer;
+}
+
+.drop-box.drag {
+    border-color: #4f46e5;
+    background: #eef0ff;
+}
+
+.drop-icon {
+    font-size: 44px;
+    margin-bottom: 8px;
+}
+
+.drop-or {
+    color: #8a93a8;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+#picked {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #4f46e5;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.btn-upload.big {
+    font-size: 16px;
+    padding: 14px 34px;
+    border: none;
+    cursor: pointer;
+}
+
+#report {
+    margin-top: 28px;
+    text-align: left;
+}
+
+.rep-card {
+    background: #ffffff;
+    border: 1px solid #e3e7f0;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.rep-card h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.rep-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    border-radius: 12px;
+    padding: 16px;
+    font-weight: 600;
+}
+
+.rep-wait {
+    background: #eef0ff;
+    border: 1px solid #c7d2fe;
+    color: #4f46e5;
+    border-radius: 12px;
+    padding: 16px;
+    font-weight: 600;
+}
+
+@media (max-width: 760px) {
+    .upload-main h1 {
+        font-size: 24px;
+    }
+}
